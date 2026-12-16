@@ -2,6 +2,19 @@
 
 New and updated visualizations, newest first. / Нові й оновлені візуалізації, найновіші — вгорі.
 
+## 2026‑12‑16
+- **New:** [Taxes: how much the state takes, 2024–2026 / Податки: скільки забирає держава, 2024–2026](https://endorrfin.github.io/numbers-speak/#/v/taxes) —
+  five angles, because “the most taxed country” depends on the measure. Taxes as a share of GDP in 142 countries (OECD,
+  2024): Denmark 44.0 %, Somalia 3.1 %, Ukraine 35.9 % — 18th, above the OECD average of 33.9 %; what taxes are made of;
+  the tax on an average wage (Belgium 52.5 %, Colombia 0, Ukraine 36.9 % — our calculation with OECD's method, marked);
+  corporate tax rates in 226 jurisdictions — 15 have none, and 14 low-tax ones already top up to the 15 % global
+  minimum; and Ukraine's consolidated budget: in 2025 taxes brought UAH 2,520 bn, defence took UAH 3,070 bn. /
+  П'ять поглядів, бо «найбільш оподаткована країна» залежить від міри. Податки у частці ВВП у 142 країнах (OECD, 2024):
+  Данія 44,0 %, Сомалі 3,1 %, Україна 35,9 % — 18-те місце, вище за середнє OECD 33,9 %; з чого складаються податки;
+  податок на середню зарплату (Бельгія 52,5 %, Колумбія 0, Україна 36,9 % — наш розрахунок за методом OECD, позначений);
+  ставки податку на прибуток у 226 юрисдикціях — у 15 його немає, а 14 юрисдикцій із низькою ставкою вже доплачують до
+  глобального мінімуму 15 %; і зведений бюджет України: у 2025 році податки дали 2 520 млрд грн, оборона — 3 070 млрд грн.
+
 ## 2026‑11‑13
 - **Updated:** [Russian missile and drone attacks on Ukraine, 2022–2026 / Російські ракетні й дронові атаки на Україну, 2022–2026](https://endorrfin.github.io/numbers-speak/#/v/air-attacks-on-ukraine) —
   Air Force reports to 7 Nov 2026 (were 19 Sep): 130,596 drones and 7,897 missiles since 28 Sep 2022; in 2026 alone

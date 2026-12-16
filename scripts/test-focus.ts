@@ -150,6 +150,7 @@ test('guard: every page with a Pager and a RankedBar whose data has Ukraine show
     'oil', // CHANGED (S3-oil)
     'population-by-country',
     'real-estate-world',
+    'taxes', // CHANGED (S3-tx)
   ]);
 });
 

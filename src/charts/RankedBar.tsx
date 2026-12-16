@@ -13,9 +13,11 @@ type Props = {
   // CHANGED (S3-fx): opt-in baseline (the scale's floor, from the entry's data) + axis title; default 0 / none.
   baseline?: number;
   axisLabel?: string;
+  /** CHANGED (S3-tx): opt-in dashed reference line (an average). */
+  reference?: { value: number; label: string };
 };
 
-export function RankedBar({ rows, label, tickFormat, baseline, axisLabel }: Props) {
+export function RankedBar({ rows, label, tickFormat, baseline, axisLabel, reference }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
@@ -25,8 +27,8 @@ export function RankedBar({ rows, label, tickFormat, baseline, axisLabel }: Prop
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg || width === 0) return;
-    return renderRankedBar(svg, rows, { width, reducedMotion, tickFormat, tooltip: tipRef.current, baseline, axisLabel });
-  }, [rows, width, reducedMotion, tickFormat, baseline, axisLabel]);
+    return renderRankedBar(svg, rows, { width, reducedMotion, tickFormat, tooltip: tipRef.current, baseline, axisLabel, reference });
+  }, [rows, width, reducedMotion, tickFormat, baseline, axisLabel, reference]);
 
   return (
     <div ref={wrapRef} className="chart chart-ranked-bar">

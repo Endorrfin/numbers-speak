@@ -223,5 +223,33 @@ await test('phones (stacked, 360 px): title and first tick at x = 0; a narrow ch
   assert.equal(t.querySelector('title')?.textContent, AXIS_TITLE);
 });
 
+// CHANGED (S3-tx): opt-in reference line (an average).
+await test('reference: none without it; with it the domain reaches it, one dashed line at x(value) over the rows, title as text', () => {
+  const a = freshSvg();
+  renderRankedBar(a, rows, opts);
+  assert.equal(a.querySelector('.rb-ref'), null);
+  const b = freshSvg();
+  renderRankedBar(b, rows, { ...opts, reference: undefined });
+  assert.equal(b.outerHTML, a.outerHTML);
+  assert.deepEqual(rankedBarDomain(rows, 0, 50), [0, 100], 'a reference below the largest value keeps the domain');
+  assert.deepEqual(rankedBarDomain(rows, 0, 150), [0, 150], 'a reference above it extends the domain');
+  const c = freshSvg();
+  renderRankedBar(c, rows, { ...opts, reference: { value: 50, label: 'Average <b>50</b>' } });
+  const lines = c.querySelectorAll('line.rb-ref');
+  assert.equal(lines.length, 1);
+  const L = layoutRankedBar(rows, 900);
+  const x = Number(lines[0]!.getAttribute('x1'));
+  assert.ok(Math.abs(x - (L.barX + (50 / 100) * L.barWidth)) < 0.01, `x ${x}`);
+  assert.equal(lines[0]!.getAttribute('x2'), lines[0]!.getAttribute('x1'));
+  assert.equal(Number(lines[0]!.getAttribute('y2')), L.axisHeight + 3 * L.rowHeight);
+  assert.equal(lines[0]!.querySelector('title')?.textContent, 'Average <b>50</b>');
+  assert.equal(lines[0]!.querySelector('b'), null);
+  renderRankedBar(c, rows, opts);
+  assert.equal(c.querySelector('.rb-ref'), null, 'removed when the option goes');
+  const d = freshSvg();
+  renderRankedBar(d, [], { ...opts, reference: { value: 50, label: 'x' } });
+  assert.equal(d.querySelector('.rb-ref'), null, 'no line on an empty page');
+});
+
 console.log(`✓ ranked-bar: ${passed} jsdom render tests passed.`);
 process.exit(0);

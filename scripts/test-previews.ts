@@ -45,7 +45,7 @@ const get = (id: string): CardPreview => {
 
 await test('every published entry has a preview; every preview passes the contract', async () => {
   const { ids } = await generatePreviews();
-  assert.equal(ids.length, 19); // CHANGED (S3-re): + real-estate-world; CHANGED (S3-oil): + oil; CHANGED (S3-el): + electricity; CHANGED (S3-ai2): + ai-models
+  assert.equal(ids.length, 20); // CHANGED (S3-re): + real-estate-world; CHANGED (S3-oil): + oil; CHANGED (S3-el): + electricity; CHANGED (S3-ai2): + ai-models; CHANGED (S3-tx): + taxes
   for (const [id, p] of built) assert.deepEqual(parseCardPreview(p, id), p);
 });
 
@@ -102,6 +102,19 @@ await test('electricity: coal and renewables lines, renewables’ share in the l
   assert.ok(m.lines[1]!.values.at(-2)! < m.lines[0]!.values.at(-2)!, 'below in 2024');
   assert.equal(formatKeyValue(p.key, 'en'), '33.8%');
   assert.equal(formatKeyLabel(p.key, 'en'), 'renewables, 2025 — coal 33.1%');
+});
+
+// CHANGED (S3-tx): the taxes card — key = jurisdictions with no corporate tax (owner's pick); the two highest and two lowest rates.
+await test('taxes: 15 of 226 jurisdictions with no corporate tax; Comoros and Puerto Rico first, two 0 % rows last', () => {
+  const p = get('taxes');
+  const m = rowsOf(p);
+  assert.equal(formatKeyValue(p.key, 'en'), '15');
+  assert.equal(formatKeyLabel(p.key, 'en'), 'of 226 jurisdictions have no corporate tax, 2026');
+  assert.equal(formatKeyLabel(p.key, 'uk'), 'з 226 юрисдикцій без податку на прибуток, 2026');
+  assert.deepEqual(m.rows.slice(0, 2).map((r) => r.code), ['KM', 'PR']);
+  assert.deepEqual(m.rows.slice(2).map((r) => r.value), [0, 0]);
+  assert.deepEqual(m.gap, { after: 2, count: 222 });
+  close(m.domain[1], 0.5);
 });
 
 // CHANGED (S3-ai2): the ai-models card — the training-compute trend as the key, the largest run of each year as the line.

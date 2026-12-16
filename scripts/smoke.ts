@@ -629,6 +629,81 @@ async function main(): Promise<void> {
     r('hostile race year', { show: 'race', year: '1900' }, 'en', ['2025 · #1']);
   }
 
+  // CHANGED (S3-tx): taxes — five angles (burden both orders, mix in two units, the wage tax with Ukraine computed, the
+  // corporate rates with the zero-rate list and the 15 % minimum, Ukraine's budget), tables, EN + UK, hostile params.
+  // Expected numbers come from the shipped files through the entry's own derivations.
+  if (CATALOG.some((m) => m.id === 'taxes')) {
+    const { default: Tx } = await import('../src/viz/taxes/index');
+    const tD = await import('../src/viz/taxes/data');
+    const { formatShare, formatUahBn } = await import('../src/lib/format');
+    const { countryName: cName } = await import('../src/lib/countries');
+    const T = (f: string): unknown => JSON.parse(readFileSync(`public/data/taxes/${f}`, 'utf8'));
+    const rev = tD.parseRevenue(T(tD.FILES.revenue));
+    const burden = tD.rankRevenue(rev);
+    const uaB = burden.find((r) => r.code === 'UA')!;
+    const corp = tD.parseCorporate(T(tD.FILES.corporate));
+    const uaC = tD.rankCorporate(corp).find((r) => r.code === 'UA')!;
+    const bud = tD.fullYears(tD.parseBudget(T(tD.FILES.budget))).at(-1)!;
+    const r = (label: string, params: Record<string, string>, lang: 'en' | 'uk', inc: string[]): string => {
+      const html = check(`ready:taxes ${label}`, h(Tx, { params, setParams: noop }), lang, 1500, inc);
+      ok(!/NaN|undefined|\{[a-z]+\}/.test(html.replace(/<[^>]+>/g, ' ')), `ready:taxes ${label} [${lang}] no NaN / undefined / unfilled {placeholder}`);
+      return html;
+    };
+    r('burden', {}, 'en', [
+      'role="img"',
+      `Showing 1–15 of ${burden.length}`,
+      `OECD average, ${rev.year}: ${formatShare(rev.oecd.total / 100, 'en')}`,
+      `${cName(burden[0]!.code, 'en')} collects the most in taxes`,
+      `Ukraine · #${uaB.rank}`,
+      'kpi kpi-home',
+      `Ukraine: rank ${uaB.rank} of ${burden.length}`,
+      'Did you know',
+      'of the 10 highest are European countries',
+      'Global Revenue Statistics (CC BY 4.0)',
+    ]);
+    r('burden uk', {}, 'uk', ['Скільки забирає держава', `Україна · №${uaB.rank}`, 'Цікаво']);
+    const bt = r('burden table', { view: 'table' }, 'en', ['<table', '<tr class="is-home">', 'Tax revenue by country']);
+    ok(inTable(bt).indexOf(cName(burden[0]!.code, 'en')) < inTable(bt).indexOf(cName('UA', 'en')), 'ready:taxes burden table order');
+    const low = r('burden lowest table', { order: 'lowest', view: 'table' }, 'en', ['Lowest first']);
+    ok(inTable(low).indexOf(cName(burden.at(-1)!.code, 'en')) < inTable(low).indexOf(cName(burden[0]!.code, 'en')), 'ready:taxes lowest first');
+    ok(!inTable(r('burden europe', { region: 'europe', view: 'table' }, 'en', ['Denmark'])).includes(`> ${cName('SO', 'en')}<`), 'ready:taxes europe filter');
+    r('mix', { show: 'mix' }, 'en', ['What taxes are made of', 'OECD average', 'Goods &amp; services (VAT, excise, customs)', 'Ukraine collects', 'Property taxes: Ukraine']);
+    r('mix share', { show: 'mix', unit: 'share' }, 'en', ['Share of all taxes']);
+    r('mix table uk', { show: 'mix', view: 'table' }, 'uk', ['<table', 'Товари', 'Україна']);
+    r('wage', { show: 'wage' }, 'en', [
+      'Tax on a wage',
+      'Belgium',
+      '36.9%*',
+      'personal income tax 18% + military levy 5%',
+      'rose in 24 OECD countries, fell in 11',
+      'Not an OECD figure',
+      'Taxing Wages 2026 (CC BY 4.0)',
+    ]);
+    r('wage uk', { show: 'wage' }, 'uk', ['Податок на зарплату', 'Це не цифра OECD', 'ЄСВ']);
+    r('wage table', { show: 'wage', view: 'table' }, 'en', ['<table', '<tr class="is-home">', 'Employer’s social contributions']);
+    r('corporate', { show: 'corporate' }, 'en', [
+      `${cName('KM', 'en')} has the highest corporate tax rate, 50%`,
+      `No corporate income tax, ${corp.year}`,
+      'Top-up to 15 % (QDMTT)',
+      `Ukraine · #${uaC.rank}`,
+      'World average, 2026',
+      'law No. 4015-IX',
+      'Tax Foundation',
+    ]);
+    r('corporate table', { show: 'corporate', view: 'table' }, 'en', ['<table', 'With 15 % minimum', '<tr class="is-home">']);
+    r('corporate uk', { show: 'corporate', order: 'lowest' }, 'uk', ['Податок на прибуток', 'Найнижчі спершу', 'Закон № 4015-IX']);
+    r('budget', { show: 'budget' }, 'en', [
+      `In ${bud.year} taxes brought ${formatUahBn(bud.lines.tax, 'en')}`,
+      'more than all taxes',
+      '2026, January–October',
+      'What covered spending',
+      'Ministry of Finance of Ukraine',
+    ]);
+    r('budget table', { show: 'budget', view: 'table' }, 'en', ['<table', 'Defence', 'Taxes ÷ spending', '2021']);
+    r('budget uk', { show: 'budget' }, 'uk', ['Бюджет України', 'більше за всі податки', 'січень–жовтень', 'Міністерство фінансів України']);
+    r('hostile', { show: 'x', order: 'zz', unit: '<b>', page: '-3', focus: 'qq', region: 'mars', view: 'x' }, 'en', ['QQ: not in this list']);
+  }
+
   // CHANGED (S3-ai1): AI models — angles A · B · F, tables, EN + UK, the rule, hostile params. Expected numbers come
   // from the shipped files through the entry's own derivations. CHANGED (S3-ai2): published; + angles C · D · E.
   if (CATALOG.some((m) => m.id === 'ai-models')) {
@@ -1129,7 +1204,7 @@ async function main(): Promise<void> {
     primeDataset(FACTS_URL, JSON.parse(readFileSync(`public/data/${FACTS_FILE}`, 'utf8')));
     const en = check('country:ua', h(CountryPage, { code: 'UA' }), 'en', 6000, [
       'Ukraine in numbers',
-      'in 18 rankings of the gallery',
+      'in 21 rankings of the gallery',
       'Population, 2025',
       'Economy',
       'Energy',
@@ -1155,7 +1230,7 @@ async function main(): Promise<void> {
     ]);
     const uk = check('country:ua', h(CountryPage, { code: 'UA' }), 'uk', 6000, [
       'Україна в цифрах',
-      'Де Україна у 18 рейтингах галереї',
+      'Де Україна у 21 рейтингу галереї',
       'Населення, 2025',
       'Економіка',
       'Територія',
@@ -1174,7 +1249,7 @@ async function main(): Promise<void> {
     ]);
     for (const [lang, html] of [['en', en], ['uk', uk]] as const) {
       ok(!/NaN|undefined|\{[a-z]+\}/.test(html), `country:ua [${lang}] has no NaN / undefined / unfilled placeholder`);
-      ok((html.match(/class="prof-row"/g) ?? []).length === 18, `country:ua [${lang}] draws 18 rows`);
+      ok((html.match(/class="prof-row"/g) ?? []).length === 21, `country:ua [${lang}] draws 21 rows`);
       ok((html.match(/class="prof-group"/g) ?? []).length === 6, `country:ua [${lang}] has 5 sections + "about Ukraine only"`);
     }
     check('country:pl', h(CountryPage, { code: 'PL' }), 'en', 150, ['Page not found']);

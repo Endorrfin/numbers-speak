@@ -22,6 +22,9 @@ export const FACT_ORDER = [
   'gdp-total',
   'gdp-per-capita',
   'gdp-ppp-per-capita',
+  'tax-revenue', // CHANGED (S3-tx)
+  'tax-wedge',
+  'corporate-tax',
   'robot-density',
   'population',
   'population-density',

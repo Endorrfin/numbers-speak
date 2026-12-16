@@ -650,6 +650,13 @@
 .rb-hit {
   fill: transparent;
 }
+/* CHANGED (S3-tx): reference line (an average) — text token, dashed, under no pointer */
+.rb-ref {
+  stroke: var(--tx2);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
 .rb-row.is-hover .rb-hit {
   fill: var(--chart-hover);
 }
