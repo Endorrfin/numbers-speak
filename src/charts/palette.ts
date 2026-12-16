@@ -94,6 +94,18 @@ export const POWER_COLOR = {
   solar: 'var(--c-power-solar)',
 } as const;
 
+// CHANGED (S3-tx): taxes — kinds of tax and the parts of a wage tax on the six validated sector marks, aliased in
+// theme/tokens.css as --c-tax-*; no new validation pass. Income = blue, social contributions = ochre, property = purple,
+// goods & services (VAT, excise) = green, the rest = the neutral; employer's contributions = light blue.
+export const TAX_COLOR = {
+  income: 'var(--c-tax-income)',
+  social: 'var(--c-tax-social)',
+  property: 'var(--c-tax-property)',
+  goods: 'var(--c-tax-goods)',
+  other: 'var(--c-tax-other)',
+  employer: 'var(--c-tax-employer)',
+} as const;
+
 // CHANGED (S3-ai1): AI models — developer country and access to the weights, as aliases of validated tokens (values and
 // reasoning in theme/tokens.css). The eight companies get no colours of their own: lanes and labels name them.
 export const AI_COLOR = {

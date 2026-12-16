@@ -261,3 +261,21 @@ export function formatDays(value: number, lang: Lang): string {
 export function formatPeople(value: number, lang: Lang): string {
   return nf(lang, 'people', { notation: 'compact', compactDisplay: lang === 'uk' ? 'short' : 'long', maximumSignificantDigits: 3 }).format(value);
 }
+
+// CHANGED (S3-tx): taxes — statutory rates and UAH billions.
+/** A rate already in percent, as the law writes it: 18 → '18%', 12.5 → '12.5%', 36.13 → '36.13%' / '36,13 %'. */
+export function formatRate(value: number, lang: Lang): string {
+  return nf(lang, 'rate', { style: 'percent', maximumFractionDigits: 2 }).format(value / 100);
+}
+
+/** Billions of hryvnias: 2520.34 → 'UAH 2,520.3 bn' / '2 520,3 млрд грн'. */
+export function formatUahBn(value: number, lang: Lang): string {
+  const n = nf(lang, 'uah-bn1', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+  return lang === 'uk' ? `${n}\u00a0млрд грн` : `UAH\u00a0${n}\u00a0bn`;
+}
+
+/** Percentage points with a sign: 1.79 → '+1.8 pp' / '+1,8 в. п.'. */
+export function formatPp(value: number, lang: Lang): string {
+  const n = nf(lang, 'pp', { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero' }).format(value);
+  return lang === 'uk' ? `${n}\u00a0в.\u00a0п.` : `${n}\u00a0pp`;
+}

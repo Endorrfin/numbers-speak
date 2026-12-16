@@ -372,8 +372,8 @@ export const VIZ_CARDS: readonly VizCard[] = [
     "updated": "2026-10-01",
     "related": [
       "gdp-ppp-per-capita",
-      "population-by-country",
-      "global-brands-race"
+      "taxes",
+      "population-by-country"
     ]
   },
   {
@@ -417,8 +417,8 @@ export const VIZ_CARDS: readonly VizCard[] = [
     "updated": "2026-10-01",
     "related": [
       "gdp-by-country",
-      "real-estate-world",
-      "robotization"
+      "taxes",
+      "real-estate-world"
     ]
   },
   {
@@ -739,6 +739,55 @@ export const VIZ_CARDS: readonly VizCard[] = [
     ]
   },
   {
+    "id": "taxes",
+    "title": {
+      "en": "Taxes: how much the state takes, 2024–2026",
+      "uk": "Податки: скільки забирає держава, 2024–2026"
+    },
+    "subtitle": {
+      "en": "Four measures of the tax burden, each with its own leader — and fifteen jurisdictions with no corporate tax at all; Ukraine’s budget, 2021–2026",
+      "uk": "Чотири міри податкового тягаря, у кожної свій лідер, — і п’ятнадцять юрисдикцій зовсім без податку на прибуток; бюджет України, 2021–2026"
+    },
+    "rubrics": [
+      "economy",
+      "world",
+      "ukraine"
+    ],
+    "chart": "ranked-bar",
+    "geo": "world",
+    "period": {
+      "from": 2012,
+      "to": 2026
+    },
+    "tags": [
+      "taxes",
+      "tax burden",
+      "vat",
+      "corporate tax",
+      "tax wedge",
+      "global minimum tax",
+      "budget",
+      "countries",
+      "ranking",
+      "податки",
+      "пдв",
+      "пдфо",
+      "податок на прибуток",
+      "бюджет"
+    ],
+    "origin": {
+      "kind": "original"
+    },
+    "status": "published",
+    "added": "2026-12-16",
+    "updated": "2026-12-16",
+    "related": [
+      "gdp-by-country",
+      "gdp-ppp-per-capita",
+      "donations"
+    ]
+  },
+  {
     "id": "time-of-life",
     "title": {
       "en": "Human life in numbers",
@@ -879,6 +928,7 @@ export const VIZ_LOADERS: Readonly<Record<string, VizLoader>> = {
   'population-by-country': () => import('../viz/population-by-country/index'),
   'real-estate-world': () => import('../viz/real-estate-world/index'),
   'robotization': () => import('../viz/robotization/index'),
+  'taxes': () => import('../viz/taxes/index'),
   'time-of-life': () => import('../viz/time-of-life/index'),
   'volunteers-by-region': () => import('../viz/volunteers-by-region/index'),
   'volunteers-growth': () => import('../viz/volunteers-growth/index'),
@@ -901,6 +951,7 @@ export const VIZ_META_LOADERS: Readonly<Record<string, VizMetaLoader>> = {
   'population-by-country': () => import('../viz/population-by-country/meta'),
   'real-estate-world': () => import('../viz/real-estate-world/meta'),
   'robotization': () => import('../viz/robotization/meta'),
+  'taxes': () => import('../viz/taxes/meta'),
   'time-of-life': () => import('../viz/time-of-life/meta'),
   'volunteers-by-region': () => import('../viz/volunteers-by-region/meta'),
   'volunteers-growth': () => import('../viz/volunteers-growth/meta'),

@@ -45,7 +45,7 @@ const ua = (id: string) => {
 
 await test('every FACT_ORDER table is produced once, in order; the file passes the contract and the budget', () => {
   assert.deepEqual(ids, [...FACT_ORDER]);
-  assert.equal(new Set(tables.map((t) => t.entry)).size, 10);
+  assert.equal(new Set(tables.map((t) => t.entry)).size, 11); // CHANGED (S3-tx): + taxes
   for (const t of tables) assert.ok((FACT_GROUPS as readonly string[]).includes(t.group));
   assert.ok(gzipSize(source) <= FACTS_BUDGET_GZIP, `${gzipSize(source)} B gzip`);
   assert.equal(readFileSync(FACTS_PATH, 'utf8'), source, 'public/data/country-facts.json is stale — npm run gen:facts');
@@ -56,6 +56,9 @@ await test('Ukraine: the places the pages show (audit 2026-10-07)', () => {
     'gdp-total': [58, 218, 214.233e9],
     'gdp-per-capita': [136, 218, 5866],
     'gdp-ppp-per-capita': [99, 185, 18905],
+    'tax-revenue': [18, 142, 35.93], // CHANGED (S3-tx)
+    'tax-wedge': [20, 39, 36.88],
+    'corporate-tax': [169, 226, 18],
     population: [40, 237, 38_980_400],
     'population-density': [149, 234, 67.2864],
     'births-per-day': [82, 235, 663],
@@ -132,10 +135,10 @@ await test('profile: each row opens the page that shows the country (focus only 
   assert.equal(pl.link.focus, 'pl');
   assert.equal(pl.link.page, String(Math.floor((pl.rank - 1) / 15) + 1));
   const p = profileOf(tables, 'UA');
-  assert.equal(p.facts.length, 18);
+  assert.equal(p.facts.length, 21); // CHANGED (S3-tx): + 3 tax rankings
   assert.deepEqual(p.missing.map((t) => t.id), ['robot-density']);
   assert.deepEqual(groupFacts(p.facts, FACT_GROUPS).map((g) => [g.group, g.facts.length]), [
-    ['economy', 3],
+    ['economy', 6],
     ['people', 4],
     ['land', 1],
     ['security', 3],

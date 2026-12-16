@@ -209,6 +209,13 @@
   /* CHANGED (S3-ai1): AI models — aliases of validated tokens, so no new validation pass. Developer country: the U.S.
      and China on two region hues (S2 all-pairs: americas green, asia blue), others on the S3-aa neutral; weights: open
      on the birth blue (S3-bd), closed and unknown on the two S3-aa neutrals (a lightness step, named in the legend). */
+  /* CHANGED (S3-tx): taxes — kinds of tax (aliases of the validated sector marks, see palette.ts TAX_COLOR) */
+  --c-tax-income: var(--c-sector-tech);
+  --c-tax-social: var(--c-sector-auto);
+  --c-tax-property: var(--c-sector-fashion);
+  --c-tax-goods: var(--c-sector-consumer);
+  --c-tax-other: var(--c-sector-industry);
+  --c-tax-employer: var(--c-sector-finance);
   --c-ai-us: var(--c-region-americas);
   --c-ai-cn: var(--c-region-asia);
   --c-ai-other: var(--c-harm-short);

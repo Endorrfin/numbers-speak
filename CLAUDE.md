@@ -127,7 +127,7 @@ _examples/     legacy D3 pages being ported (gitignored — never committed)
   recorded. One parser per dataset (`data.ts`) runs in prep, `check:data` and the browser.
 
 ## 5. Catalog
-34 entries in 5 tabs — see `CATALOG.md` (authoritative). Waves: P2 golden → P3 MVP (16) → P4 full (30);
+35 entries in 5 tabs (#35 `taxes` published in S3‑tx) — see `CATALOG.md` (authoritative). Waves: P2 golden → P3 MVP (16) → P4 full (30);
 `births-deaths-ua` (#31, S3‑bd) and `births-deaths-per-day` (#5, S3‑bdd) shipped out of wave as priorities;
 `oil` (#32, S3‑oil), `electricity` (#33, S3‑el) and `ai-models` (#34, S3‑ai, published in S3‑ai2) added on the owner's request.
 
@@ -152,6 +152,8 @@ responsive width (ResizeObserver; labels stack above bars < 560 px), `role="img"
 view, keyboard‑operable controls, a **table view** (the keyboard / screen‑reader path; tooltips are
 pointer‑only, text‑only), `prefers-reduced-motion` → no transitions, all settings in the URL query with
 defaults omitted. Renderer contract: `render(svg, rows, options) → cleanup`, joined by key, idempotent.
+**`RankedBar` reference (S3‑tx):** opt-in `reference: { value, label }` draws one dashed line (an average) across the rows,
+under no pointer, with a `<title>`; the domain reaches it. Without it the SVG is byte‑identical (28 fixtures).
 **`RankedBar` baseline (S3‑fx):** bars start at 0 unless an entry passes `baseline` — only a scale whose floor is part
 of its definition, taken from the entry's `data.ts` (GPI: `SCORE_MIN` = 1 on the 1–5 scale), never the data minimum
 (the smallest bar would vanish). With a baseline the first tick is the baseline (`axisTicks`: ticks closer than 28 px
@@ -309,6 +311,10 @@ d3-hierarchy), card ×4.7 a year. Open: Safari / iPhone checklist (owner).
 first); page chunk headroom 2.65 kB gzip.
 **S3‑ai4 (2026‑10‑15):** narrower “time machine” — angle G “Then and now” (no Play; owner after the value check). Page chunk
 27.89 kB gzip (headroom 2.11). Open: Safari / iPhone (date field, slider).
+**S3‑tx0 (2026‑12‑16):** new entry #35 `taxes` planned (owner request) — audit + mockup, all angles A–E approved; plan
+`docs/TAXES-PLAN.md`.
+**S3‑tx (2026‑12‑16):** `taxes` **published** — all five angles in one session (owner). Open: Safari / iPhone; Tax Foundation
+terms (no licence file; fallback = OECD Corporate Tax Statistics).
 
 
 ## 14. Status / progress log
@@ -1233,3 +1239,60 @@ first); page chunk headroom 2.65 kB gzip.
   Fixes from the screenshots: double stop after «груд. 2023 р.», jump dates wrapping at 360 (`nowrap`).
   CHANGELOG **Updated** line. Branch (proposed) `viz/2026-10-ai-models-s3ai4`.
   Open: Safari / iPhone — the native date picker and the range slider by touch (owner).
+- **S3‑tx0** (2026‑12‑16) — entry #35 `taxes` (planned, no page code): repo + source audit and mockup. Repo: no tax material
+  (CATALOG, `docs/data`, `_examples`). Sources reached by curl from the device: OECD SDMX (Global Revenue Statistics — 142
+  countries in 2024, Ukraine from 2012; Taxing Wages decomposition 2025, 38 countries; Corporate Tax Statistics), Tax
+  Foundation's GitHub (corporate rates 1980–2026, 226 jurisdictions, `2026_min` + Pillar Two flags; no licence file).
+  Rejected: World Bank `GC.TAX.TOTL.GD.ZS` (central government only — Germany 10.9 % vs OECD 38 %), Paying Taxes (closed),
+  PwC/KPMG summaries (terms). Findings: tax-to-GDP 2024 Denmark 44.0 % … Somalia 3.1 %, **Ukraine 35.9 %, 18th of 142**
+  (OECD 33.9); goods & services 14.3 % of GDP in Ukraine vs 10.3 % OECD; wage tax 2025 Belgium 52.5 % … Colombia 0, OECD 35.1,
+  Ukraine 36.9 %* (own calculation: PIT 18 + military levy 5 on gross, ESV 22 on top); corporate rate 2026 Comoros 50 %,
+  15 jurisdictions at 0 (6 of them top up to 15 % via QDMTT), Ukraine 18 % (169th of 226), world mean 38.6 % (1980) → 22.3 %.
+  Owner decisions: all angles A–E (E once a source exists); Ukraine's wage tax as own calculation marked “*”; Tax Foundation
+  rates with attribution for countries outside OECD. Mockup (plain HTML, real data, UK only):
+  https://claude.ai/artifact/7P6npEmMn7nwB5GicoHCM3 — checked in jsdom (4 angles, 0 errors, no NaN); three of my own
+  sentences were corrected against the data (a causal “war raised it”, an unchecked claim about the lowest ten, an
+  evaluative label). Live folder: `docs/TAXES-PLAN.md`, CATALOG #35, this file. No npm, no git, no tests. Extraction scripts
+  stayed in the session scratchpad — S3‑tx1 writes them into `data-raw/taxes/`. Branch (proposed) `viz/2026-12-taxes-plan`.
+  Open: source for angle E (Treasury / openbudget — its API answered 500); bank tax rates (50 % for 2024, 25 % from 2025)
+  and the ESV cap to be checked against the Tax Code in S3‑tx2.
+  Same day (owner): card key = **15 jurisdictions without a corporate tax**; angle E = **Ministry of Finance** data — found on
+  data.gov.ua (CC BY, set `d14656a6-…`, monthly archives with two years side by side, full years 2022–2025 + Jan–Oct 2026;
+  `mof.gov.ua` / `treasury.gov.ua` answer 403 to the agent; index.minfin.com.ua is a private portal, not the ministry).
+  2025: tax revenue UAH 2,520 bn of 4,338 bn income; spending 6,000 bn, defence 3,070 bn — more than all tax revenue. Plan §1,
+  §2a, §3 updated.
+- **S3‑tx** (2026‑12‑16) — entry #35 `taxes` **published**, all five angles (owner: “implement fully”; plan sessions S3‑tx1/2/3
+  merged). Data (`data-raw/taxes/`, README with sha256 + decisions): `extract-oecd.py` (SDMX: RSGLOBAL S13 % of GDP 2012–2024
+  by group — the key needs `CTRY_SPECIFIC_REVENUE=_T`; TW_DECOMP 2025 parts + TW_COMP 2024 totals), `extract-tf.py`
+  (`rates_final_GMT_PII.csv`), `extract-mof.py` (stdlib xlsx reader; five MoF archives on data.gov.ua via the CKAN API, last
+  sheet of each, cp866 zip names; fails unless spending + lending − revenue = financing), `ukraine-wage.csv` (18 / 5 / 22 with
+  the articles — checked in the law texts on zakon.rada.gov.ua: Tax Code 167.1, 136.1, para 16-1 subsection 10 section XX;
+  ESV law art. 8; Law 4015-IX banks 50 % for 2024, financial institutions 25 % from 2025; ESV ceiling 15 minimum wages in the
+  law, set by the budget laws for 2025–2026 — far above the average wage either way) → `prep.ts` → revenue / wages /
+  corporate / budget JSON (newest printing of each budget period wins; printings > 1 % apart stop prep).
+  Page `src/viz/taxes/`: `data.ts` (four contracts, competition ranks, `groupShares` of the groups' sum — NZ +0.03 pp,
+  `ukraineWedge`, `wageChanges` = OECD's 24 / 11 / 3 at > 0.01 pp, `zeroRate`, `toppedUp`, `budgetYear`, `partialPair`),
+  `state.ts` (`?show=burden|mix|wage|corporate|budget`, `order`, `unit`, `region`, `page`, `focus`, `view`), `common.tsx`
+  (RankingFrame with order switch + reference key, Lead, Facts, KeyList), `burden.tsx` (A: RankedBar + OECD average line +
+  YearChart 2012–2024 of the focused countries), `mix.tsx` (B: StackedRows, top 3 + focus + OECD + bottom 3, % GDP / share),
+  `wage.tsx` (C: 39 rows + OECD, Ukraine “*” with the rule and laws), `corporate.tsx` (D: RankedBar + world average, zero-rate
+  list, 15 % top-ups, YearChart 2000–2026 with a 15 % rule), `budget.tsx` (E: taxes by six kinds + what covered spending,
+  defence as sub-label), `preview.ts` (key 15 of 226, owner), `facts.ts` (+3 rows on `#/c/ua`: 18/142, 20/39*, 169/226).
+  Shared: `RankedBar` opt-in `reference` (+ `.rb-ref`), `TAX_COLOR` / `--c-tax-*` (aliases of the validated sector marks),
+  `formatRate` / `formatUahBn` / `formatPp`, FACT_ORDER + 3; `related` of gdp-by-country and gdp-ppp-per-capita now pick
+  `taxes`. Facts on the page: Denmark 44.0 % … Somalia 3.1 %, Ukraine 35.9 % 18th of 142 (OECD 33.9); 8 of the 10 lowest
+  have a corporate rate above the world average; Ukraine's goods & services 14.3 % of GDP vs OECD 10.3; wage tax Belgium
+  52.5 % … Colombia 0, Ukraine 36.9 %* 20th of 39; Comoros 50 %, 15 at 0 (6 top up), 14 topping up, world 38.6 % (1980) →
+  22.3 %; budget: taxes covered 78.8 % of spending in 2021, 42.0 % in 2025, defence UAH 3,069.9 bn > taxes 2,520.3 bn.
+  Tests: `test-taxes.ts` (12: contracts + rejections, rankings, raw CSV re-read, rule, OECD's change counts, budget
+  identities and printings, URL state), `test-ranked-bar` +1 (reference), `test-previews` 19 → 20 + card, `test-facts`
+  (+3, 21 rows, economy 6), `test-focus` guard + taxes; smoke 2,746 → 2,926 (A–E EN + UK, tables, hostile params; `#/c/ua`
+  21 rankings). `verify` green in a scratch copy (Node 25.7; 39 test files · build): `taxes` chunk 20.9 kB gzip, `index`
+  26.55 → 27.21 kB gzip (card + preview), `d3-vendor` 24.67 unchanged; old vs new `renderRankedBar` without the option: 28
+  fixtures byte-identical. Playwright (playwright-core 1.64 + cached headless shell 1243, built site under the production URL):
+  12 views × 360 / 1280 × EN dark / UK light = 48 — no horizontal scroll, nothing outside the column, charts drawn, reference
+  line where expected, 0 console messages. Fix from that run: a `.sr-only` region name inside the scrolled table widened the
+  UK 360 page by 9 px (absolute, positioned against the page) — removed. CHANGELOG **New** line. Branch (proposed)
+  `viz/2026-12-taxes`. Open: Safari / iPhone (owner); Tax Foundation's reuse terms (no licence file — fallback in the README);
+  the MoF archive names change monthly — `extract-mof.py` matches them by name parts (update `RESOURCES` on a refresh).
+

@@ -50,6 +50,8 @@ export type RankedBarOptions = {
   baseline?: number;
   /** One line above the axis ticks, e.g. "Score on a 1–5 scale · bars start at 1". Plain text. */
   axisLabel?: string;
+  /** CHANGED (S3-tx): opt-in dashed reference line (an average) across the rows; the domain reaches it. */
+  reference?: { value: number; label: string };
 };
 
 /** Layout decisions, exported for tests. */
@@ -130,8 +132,9 @@ export function barPath(width: number, height: number): string {
 
 // CHANGED (S3-fx): x domain and ticks for an optional baseline (pure, exported for tests).
 /** [baseline, largest value]; an empty page or values that never pass the baseline → [baseline, baseline + 1]. */
-export function rankedBarDomain(rows: readonly RankedBarRow[], baseline = 0): [number, number] {
-  const top = max(rows, (r) => r.value);
+export function rankedBarDomain(rows: readonly RankedBarRow[], baseline = 0, reference?: number): [number, number] {
+  const most = max(rows, (r) => r.value);
+  const top = reference === undefined || (most !== undefined && most >= reference) ? most : reference; // CHANGED (S3-tx)
   return [baseline, top !== undefined && top > baseline ? top : baseline + 1];
 }
 
@@ -168,7 +171,8 @@ export function renderRankedBar(
   svg.attr('width', width).attr('height', L.height).attr('viewBox', `0 0 ${width} ${L.height}`);
 
   // CHANGED (S3-fx): domain from the baseline (default 0, as before); clamp keeps a value below it at 0 px.
-  const x = scaleLinear().domain(rankedBarDomain(rows, baseline)).range([0, L.barWidth]).clamp(true);
+  const reference = options.reference; // CHANGED (S3-tx)
+  const x = scaleLinear().domain(rankedBarDomain(rows, baseline, reference?.value)).range([0, L.barWidth]).clamp(true);
   const yOf = (i: number): number => L.axisHeight + i * L.rowHeight;
   const barY = L.stacked ? 22 : (L.rowHeight - L.barHeight) / 2;
   const duration = reducedMotion ? 0 : DURATION;
@@ -321,6 +325,20 @@ export function renderRankedBar(
     });
     values.attr('x', (d) => L.barX + x(d.value) + 6);
   }
+
+  // CHANGED (S3-tx): reference line (an average), over the rows, never catching the pointer; none without the option.
+  const refX = reference ? L.barX + x(reference.value) : 0;
+  svg
+    .selectAll<SVGLineElement, { value: number; label: string }>('line.rb-ref')
+    .data(reference && rows.length ? [reference] : [])
+    .join((enter) => enter.append('line').attr('class', 'rb-ref'))
+    .attr('x1', refX)
+    .attr('x2', refX)
+    .attr('y1', L.axisHeight - 4)
+    .attr('y2', L.axisHeight + rows.length * L.rowHeight)
+    .each(function (d) {
+      select(this).selectAll('title').data([d.label]).join('title').text((t) => t);
+    });
 
   // ── Tooltip (pointer only; keyboard and screen-reader users get the table view) ───────────────
   const hide = (): void => {
